@@ -1,0 +1,180 @@
+.container {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  z-index: 9999;
+  pointer-events: none;
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 300px;
+  max-width: 420px;
+  padding: 1rem 1.25rem;
+  background: var(--color-bg-card);
+  backdrop-filter: blur(20px);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-lg);
+  pointer-events: auto;
+  position: relative;
+  overflow: hidden;
+}
+
+.icon {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+}
+
+.icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.message {
+  flex: 1;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--color-text-primary);
+  line-height: 1.4;
+}
+
+.closeBtn {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-sm);
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.closeBtn:hover {
+  background: var(--color-bg-tertiary);
+  color: var(--color-text-primary);
+}
+
+.closeBtn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.progress {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  transform-origin: left;
+}
+
+/* Toast Types */
+.success {
+  border-color: rgba(16, 185, 129, 0.3);
+}
+
+.success .icon {
+  color: var(--color-success);
+}
+
+.success .progress {
+  background: var(--color-success);
+}
+
+.error {
+  border-color: rgba(239, 68, 68, 0.3);
+}
+
+.error .icon {
+  color: var(--color-danger);
+}
+
+.error .progress {
+  background: var(--color-danger);
+}
+
+.warning {
+  border-color: rgba(245, 158, 11, 0.3);
+}
+
+.warning .icon {
+  color: var(--color-warning);
+}
+
+.warning .progress {
+  background: var(--color-warning);
+}
+
+.info {
+  border-color: rgba(59, 130, 246, 0.3);
+}
+
+.info .icon {
+  color: var(--color-info);
+}
+
+.info .progress {
+  background: var(--color-info);
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .container {
+    bottom: 1rem;
+    right: 1rem;
+    left: 1rem;
+  }
+
+  .toast {
+    min-width: auto;
+    max-width: 100%;
+    padding: 0.875rem 1rem;
+  }
+
+  .message {
+    font-size: 0.875rem;
+  }
+
+  .icon {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+@media (max-width: 400px) {
+  .container {
+    bottom: 0.75rem;
+    right: 0.75rem;
+    left: 0.75rem;
+  }
+
+  .toast {
+    padding: 0.75rem;
+    border-radius: var(--radius-md);
+  }
+
+  .message {
+    font-size: 0.8125rem;
+  }
+
+  .closeBtn {
+    width: 24px;
+    height: 24px;
+  }
+
+  .closeBtn svg {
+    width: 14px;
+    height: 14px;
+  }
+}

@@ -1,0 +1,38 @@
+# ===========================================
+# Task Manager - Development Environment
+# ===========================================
+# Usage: docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d
+# ===========================================
+
+services:
+  api:
+    volumes:
+      - ./task-manager-api:/var/www
+      - ./task-manager-api/docker/php/local.ini:/usr/local/etc/php/conf.d/local.ini
+    environment:
+      - APP_ENV=local
+      - APP_DEBUG=true
+
+  nginx:
+    ports:
+      - "8080:80"
+    volumes:
+      - ./task-manager-api:/var/www
+      - ./task-manager-api/docker/nginx/nginx.conf:/etc/nginx/conf.d/default.conf
+
+  db:
+    ports:
+      - "3307:3306"
+
+  frontend:
+    build:
+      context: ./task-manager-frontend
+      dockerfile: Dockerfile.dev
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./task-manager-frontend:/app
+      - /app/node_modules
+    environment:
+      - VITE_API_URL=http://localhost:8080/api
+      - VITE_API_TOKEN=${VITE_API_TOKEN:-dev-token}

@@ -1,0 +1,38 @@
+version: '3.8'
+
+services:
+  # Development service
+  frontend-dev:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    container_name: task-manager-frontend-dev
+    ports:
+      - "5173:5173"
+    volumes:
+      - .:/app
+      - /app/node_modules
+    environment:
+      - VITE_API_URL=${VITE_API_URL:-http://localhost:8080/api}
+      - VITE_API_TOKEN=${VITE_API_TOKEN:-your-secure-api-token-here}
+    profiles:
+      - dev
+
+  # Production service
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        VITE_API_URL: ${VITE_API_URL:-http://localhost:8080/api}
+        VITE_API_TOKEN: ${VITE_API_TOKEN:-your-secure-api-token-here}
+    container_name: task-manager-frontend
+    ports:
+      - "80:80"
+    restart: unless-stopped
+    profiles:
+      - prod
+
+networks:
+  default:
+    name: task-manager-network

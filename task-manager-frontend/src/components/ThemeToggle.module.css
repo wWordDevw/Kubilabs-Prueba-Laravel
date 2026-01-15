@@ -1,0 +1,84 @@
+.toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background: var(--color-bg-tertiary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all var(--transition-base);
+  position: relative;
+}
+
+.toggle:hover {
+  background: var(--color-bg-card-hover);
+  border-color: var(--color-border-hover);
+}
+
+.iconWrapper {
+  position: relative;
+  width: 20px;
+  height: 20px;
+}
+
+.sunIcon,
+.moonIcon {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sunIcon svg,
+.moonIcon svg {
+  width: 20px;
+  height: 20px;
+  color: var(--color-text-primary);
+}
+
+.sunIcon svg {
+  color: #f59e0b;
+}
+
+.moonIcon svg {
+  color: var(--color-primary-light);
+}
+
+@media (max-width: 768px) {
+  .toggle {
+    width: 36px;
+    height: 36px;
+  }
+
+  .iconWrapper {
+    width: 18px;
+    height: 18px;
+  }
+
+  .sunIcon svg,
+  .moonIcon svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .toggle {
+    width: 34px;
+    height: 34px;
+  }
+
+  .iconWrapper {
+    width: 16px;
+    height: 16px;
+  }
+
+  .sunIcon svg,
+  .moonIcon svg {
+    width: 16px;
+    height: 16px;
+  }
+}

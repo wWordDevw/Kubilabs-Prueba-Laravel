@@ -1,0 +1,118 @@
+{
+  "header": {
+    "title": "Task Manager",
+    "subtitle": "Task & User Management"
+  },
+  "users": {
+    "title": "Users",
+    "loading": "Loading users",
+    "empty": "No registered users",
+    "selectPrompt": "Select a user to view their tasks",
+    "addUser": "Add User",
+    "form": {
+      "namePlaceholder": "User name",
+      "emailPlaceholder": "User email",
+      "nameMin": "Name must be at least 2 characters",
+      "emailInvalid": "Invalid email address",
+      "error": "Error creating user"
+    }
+  },
+  "tasks": {
+    "title": "{{name}}'s Tasks",
+    "add": "New Task",
+    "empty": "No tasks yet",
+    "emptyDescription": "Create your first task to get started",
+    "loading": "Loading tasks",
+    "selectUser": "Select a user to view their tasks",
+    "dropHere": "Drop tasks here",
+    "dragToMove": "Drag to move",
+    "status": {
+      "pending": "Pending",
+      "in_progress": "In Progress",
+      "completed": "Completed"
+    },
+    "actions": {
+      "edit": "Edit task",
+      "delete": "Delete task",
+      "changeStatus": "Change task status"
+    }
+  },
+  "form": {
+    "createTitle": "Create New Task",
+    "editTitle": "Edit Task",
+    "fields": {
+      "title": "Title",
+      "titlePlaceholder": "Enter task title",
+      "description": "Description",
+      "descriptionPlaceholder": "Enter task description (optional)",
+      "status": "Status"
+    },
+    "validation": {
+      "titleRequired": "Title is required",
+      "titleMin": "Title must be at least 5 characters",
+      "descriptionMax": "Description cannot exceed 500 characters"
+    },
+    "buttons": {
+      "create": "Create Task",
+      "update": "Update Task",
+      "cancel": "Cancel",
+      "saving": "Saving..."
+    }
+  },
+  "messages": {
+    "success": {
+      "taskCreated": "Task created successfully",
+      "taskUpdated": "Task updated successfully",
+      "taskDeleted": "Task deleted successfully",
+      "userCreated": "User created successfully",
+      "statusUpdated": "Status updated successfully"
+    },
+    "error": {
+      "loadUsers": "Could not load users. Check your internet connection.",
+      "loadTasks": "Could not load tasks. Please try again.",
+      "saveTask": "Could not save task. Please check the entered data.",
+      "deleteTask": "Could not delete task. Please try again.",
+      "updateStatus": "Could not update task status.",
+      "createUser": "Could not create user. Please try again.",
+      "duplicateEmail": "A user with this email already exists.",
+      "invalidEmail": "The email address entered is not valid.",
+      "networkError": "Connection error. Check your internet connection.",
+      "serverError": "Server error. Please try again later.",
+      "unauthorized": "You do not have permission to perform this action.",
+      "notFound": "The requested resource does not exist.",
+      "validationError": "The entered data is not valid.",
+      "taskTitleRequired": "Task title is required.",
+      "taskTitleMin": "Title must be at least 5 characters.",
+      "userNameRequired": "User name is required.",
+      "userEmailRequired": "Email address is required."
+    },
+    "confirm": {
+      "delete": "Are you sure you want to delete this task?",
+      "deleteTitle": "Delete Task",
+      "deleteMessage": "Are you sure you want to delete this task? This action cannot be undone.",
+      "deleteConfirm": "Delete"
+    }
+  },
+  "common": {
+    "close": "Close",
+    "loading": "Loading...",
+    "cancel": "Cancel",
+    "create": "Create",
+    "saving": "Saving...",
+    "confirm": "Confirm"
+  },
+  "language": {
+    "switch": "Language",
+    "en": "English",
+    "es": "Spanish"
+  },
+  "speech": {
+    "start": "Start voice input",
+    "stop": "Stop recording",
+    "listening": "Listening...",
+    "notSupported": "Speech recognition is not supported in this browser",
+    "noSpeech": "No speech detected",
+    "noMicrophone": "No microphone found",
+    "permissionDenied": "Microphone permission denied"
+  }
+}

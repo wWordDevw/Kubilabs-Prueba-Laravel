@@ -1,0 +1,36 @@
+# ===========================================
+# Dockploy Configuration
+# ===========================================
+# This file configures deployment for Dockploy/Deploy Server
+# ===========================================
+
+# Project name
+name: task-manager
+
+# Compose files to use (in order)
+compose:
+  - docker-compose.yml
+  - docker-compose.prod.yml
+
+# Environment variables (set these in Dockploy dashboard)
+# Required:
+#   - DOMAIN_NAME
+#   - DB_ROOT_PASSWORD
+#   - DB_PASSWORD
+#   - VITE_API_TOKEN
+#   - VITE_API_URL
+
+# Health check configuration
+healthcheck:
+  endpoint: /api/users
+  timeout: 30
+  interval: 10
+
+# Deployment hooks
+hooks:
+  pre-deploy:
+    - docker compose -f docker-compose.yml -f docker-compose.prod.yml pull
+  post-deploy:
+    - docker compose -f docker-compose.yml -f docker-compose.prod.yml exec -T api php artisan migrate --force
+    - docker compose -f docker-compose.yml -f docker-compose.prod.yml exec -T api php artisan config:cache
+    - docker compose -f docker-compose.yml -f docker-compose.prod.yml exec -T api php artisan route:cache

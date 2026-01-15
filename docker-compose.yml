@@ -1,0 +1,81 @@
+# ===========================================
+# Task Manager - Base Docker Compose
+# ===========================================
+# Usage:
+#   Development: docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d
+#   Production:  docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d
+# ===========================================
+
+services:
+  # ===========================================
+  # BACKEND - Laravel API (PHP-FPM)
+  # ===========================================
+  api:
+    build:
+      context: ./task-manager-api
+      dockerfile: Dockerfile
+    container_name: task-manager-api
+    restart: unless-stopped
+    working_dir: /var/www
+    networks:
+      - task-manager-network
+    depends_on:
+      db:
+        condition: service_healthy
+
+  # ===========================================
+  # NGINX - Reverse Proxy
+  # ===========================================
+  nginx:
+    image: nginx:alpine
+    container_name: task-manager-nginx
+    restart: unless-stopped
+    volumes:
+      - ./task-manager-api:/var/www:ro
+      - ./task-manager-api/docker/nginx/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    networks:
+      - task-manager-network
+    depends_on:
+      - api
+
+  # ===========================================
+  # DATABASE - MySQL 8.0
+  # ===========================================
+  db:
+    image: mysql:8.0
+    container_name: task-manager-db
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: ${DB_DATABASE:-task_manager}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-secret}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-secret}
+      MYSQL_USER: ${DB_USERNAME:-laravel}
+    volumes:
+      - dbdata:/var/lib/mysql
+    networks:
+      - task-manager-network
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-p${DB_ROOT_PASSWORD:-secret}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  # ===========================================
+  # FRONTEND - React Application
+  # ===========================================
+  frontend:
+    container_name: task-manager-frontend
+    restart: unless-stopped
+    networks:
+      - task-manager-network
+    depends_on:
+      - nginx
+
+networks:
+  task-manager-network:
+    driver: bridge
+
+volumes:
+  dbdata:
+    driver: local

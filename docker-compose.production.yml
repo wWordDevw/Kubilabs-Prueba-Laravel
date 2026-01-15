@@ -1,0 +1,97 @@
+# ===========================================
+# Task Manager - Production (Single File for Dokploy)
+# ===========================================
+
+services:
+  # BACKEND - Laravel API (PHP-FPM)
+  api:
+    build:
+      context: ./task-manager-api
+      dockerfile: Dockerfile
+    container_name: task-manager-api
+    restart: unless-stopped
+    working_dir: /var/www
+    environment:
+      - APP_ENV=production
+      - APP_DEBUG=false
+      - APP_KEY=${APP_KEY}
+      - API_TOKEN=${API_TOKEN}
+      - DB_HOST=db
+      - DB_PORT=3306
+      - DB_DATABASE=${DB_DATABASE:-task_manager}
+      - DB_USERNAME=${DB_USERNAME:-laravel}
+      - DB_PASSWORD=${DB_PASSWORD}
+    volumes:
+      - app-code-v2:/var/www
+    networks:
+      - task-manager-network
+    depends_on:
+      db:
+        condition: service_healthy
+
+  # NGINX - Reverse Proxy for API
+  nginx:
+    image: nginx:alpine
+    container_name: task-manager-nginx
+    restart: unless-stopped
+    expose:
+      - "80"
+    volumes:
+      - app-code-v2:/var/www:ro
+      - ./task-manager-api/docker/nginx/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    networks:
+      - task-manager-network
+      - dokploy-network
+    depends_on:
+      - api
+
+  # DATABASE - MySQL 8.0
+  db:
+    image: mysql:8.0
+    container_name: task-manager-db
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: ${DB_DATABASE:-task_manager}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+      MYSQL_USER: ${DB_USERNAME:-laravel}
+    volumes:
+      - dbdata:/var/lib/mysql
+    networks:
+      - task-manager-network
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-p${DB_ROOT_PASSWORD}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  # FRONTEND - React Application
+  frontend:
+    build:
+      context: ./task-manager-frontend
+      dockerfile: Dockerfile
+      args:
+        VITE_API_URL: ${VITE_API_URL}
+        VITE_API_TOKEN: ${VITE_API_TOKEN}
+    container_name: task-manager-frontend
+    restart: unless-stopped
+    expose:
+      - "80"
+    networks:
+      - task-manager-network
+      - dokploy-network
+    depends_on:
+      - nginx
+
+networks:
+  task-manager-network:
+    driver: bridge
+  dokploy-network:
+    external: true
+
+volumes:
+  dbdata:
+    driver: local
+  app-code-v2:
+    driver: local

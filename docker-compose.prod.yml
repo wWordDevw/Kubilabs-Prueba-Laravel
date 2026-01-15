@@ -1,0 +1,103 @@
+# ===========================================
+# Task Manager - Production Environment (VPS/Dockploy)
+# ===========================================
+# Usage: docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d
+# ===========================================
+# IMPORTANT: Set environment variables before deployment:
+#   - DOMAIN_NAME: Your domain (e.g., taskmanager.example.com)
+#   - DB_ROOT_PASSWORD: Strong MySQL root password
+#   - DB_PASSWORD: Strong MySQL user password
+#   - VITE_API_TOKEN: Your secure API token
+# ===========================================
+
+services:
+  api:
+    environment:
+      - APP_ENV=production
+      - APP_DEBUG=false
+      - DB_HOST=db
+      - DB_PORT=3306
+      - DB_DATABASE=${DB_DATABASE:-task_manager}
+      - DB_USERNAME=${DB_USERNAME:-laravel}
+      - DB_PASSWORD=${DB_PASSWORD}
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+        reservations:
+          memory: 256M
+
+  nginx:
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./task-manager-api:/var/www:ro
+      - ./task-manager-api/docker/nginx/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./docker/nginx/ssl:/etc/nginx/ssl:ro
+    deploy:
+      resources:
+        limits:
+          memory: 128M
+        reservations:
+          memory: 64M
+
+  db:
+    # NO exposed ports in production for security
+    environment:
+      MYSQL_DATABASE: ${DB_DATABASE:-task_manager}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+      MYSQL_USER: ${DB_USERNAME:-laravel}
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+        reservations:
+          memory: 512M
+
+  frontend:
+    build:
+      context: ./task-manager-frontend
+      dockerfile: Dockerfile
+      args:
+        VITE_API_URL: ${VITE_API_URL:-https://${DOMAIN_NAME}/api}
+        VITE_API_TOKEN: ${VITE_API_TOKEN}
+    ports:
+      - "3000:80"
+    deploy:
+      resources:
+        limits:
+          memory: 128M
+        reservations:
+          memory: 64M
+
+  # ===========================================
+  # OPTIONAL: Traefik Reverse Proxy (for SSL)
+  # ===========================================
+  # traefik:
+  #   image: traefik:v2.10
+  #   container_name: task-manager-traefik
+  #   restart: unless-stopped
+  #   command:
+  #     - "--api.dashboard=false"
+  #     - "--providers.docker=true"
+  #     - "--providers.docker.exposedbydefault=false"
+  #     - "--entrypoints.web.address=:80"
+  #     - "--entrypoints.websecure.address=:443"
+  #     - "--certificatesresolvers.letsencrypt.acme.httpchallenge=true"
+  #     - "--certificatesresolvers.letsencrypt.acme.httpchallenge.entrypoint=web"
+  #     - "--certificatesresolvers.letsencrypt.acme.email=${ACME_EMAIL}"
+  #     - "--certificatesresolvers.letsencrypt.acme.storage=/letsencrypt/acme.json"
+  #   ports:
+  #     - "80:80"
+  #     - "443:443"
+  #   volumes:
+  #     - /var/run/docker.sock:/var/run/docker.sock:ro
+  #     - letsencrypt:/letsencrypt
+  #   networks:
+  #     - task-manager-network
+
+# volumes:
+#   letsencrypt:
+#     driver: local
