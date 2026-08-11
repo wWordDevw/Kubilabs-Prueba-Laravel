@@ -1,18 +1,26 @@
 <div align="center">
+  <h3>Documentation language</h3>
+  <a href="./README.md"><img src="https://img.shields.io/badge/English-DEFAULT-6D5DFB?style=for-the-badge" alt="English — default and current language" /></a>
+  <a href="./README.es.md"><img src="https://img.shields.io/badge/Espa%C3%B1ol-OPEN-0EA5A4?style=for-the-badge" alt="Open Spanish documentation" /></a>
+</div>
+
+<br />
+
+<div align="center">
   <img src="./task-manager-frontend/public/favicon.svg" width="88" alt="Task Manager" />
 
   <h1>Task Manager</h1>
 
-  <p><strong>Organiza personas, prioridades y avances en un tablero visual.</strong></p>
-  <p>Una experiencia full stack para administrar usuarios y acompañar cada tarea desde la idea hasta su finalización.</p>
+  <p><strong>Organize people, priorities, and progress in one visual board.</strong></p>
+  <p>A full-stack experience for managing users and moving every task from idea to completion.</p>
 
   <p>
-    <a href="#producto">Producto</a> ·
-    <a href="#experiencia">Experiencia</a> ·
-    <a href="#arquitectura">Arquitectura</a> ·
-    <a href="#inicio-rapido">Inicio rápido</a> ·
+    <a href="#product">Product</a> ·
+    <a href="#experience">Experience</a> ·
+    <a href="#architecture">Architecture</a> ·
+    <a href="#quick-start">Quick start</a> ·
     <a href="#api">API</a> ·
-    <a href="#calidad">Calidad</a>
+    <a href="#quality">Quality</a>
   </p>
 
   <p>
@@ -27,61 +35,61 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./docs/images/dashboard-dark.png">
   <source media="(prefers-color-scheme: light)" srcset="./docs/images/dashboard-light.png">
-  <img src="./docs/images/dashboard-light.png" width="100%" alt="Tablero principal de Task Manager con usuarios y tareas organizadas por estado">
+  <img src="./docs/images/dashboard-light.png" width="100%" alt="Task Manager dashboard with users and tasks organized by status">
 </picture>
 
-<a id="producto"></a>
+<a id="product"></a>
 
-## Un espacio claro para saber qué sigue
+## A clear place to see what comes next
 
-Task Manager reúne la gestión de usuarios y el trabajo diario en una sola vista. Cada persona cuenta con su propio tablero y las tareas se distribuyen entre **Pendiente**, **En progreso** y **Completada**, de modo que el estado del trabajo se entiende sin recorrer menús innecesarios.
+Task Manager brings user management and daily work together in a single view. Each person has a dedicated board, and tasks move through **Pending**, **In progress**, and **Completed**, making the current state of work easy to understand without navigating unnecessary menus.
 
-| Orden visual | Gestión completa | Experiencia adaptable |
+| Visual order | Complete management | Adaptive experience |
 |---|---|---|
-| Tablero Kanban con conteos, estados y movimiento mediante *drag and drop*. | Creación de usuarios y operaciones para crear, editar, actualizar y eliminar tareas. | Temas claro y oscuro, interfaz bilingüe y diseño preparado para escritorio, tableta y móvil. |
+| Kanban board with counts, statuses, and drag-and-drop movement. | User creation plus operations to create, edit, update, and delete tasks. | Light and dark themes, a bilingual interface, and layouts designed for desktop, tablet, and mobile. |
 
-### Lo esencial del producto
+### Product essentials
 
-- Espacios de trabajo separados por usuario.
-- Cambio de estado desde el selector o arrastrando una tarjeta entre columnas.
-- Formularios con validación y dictado por voz para título y descripción.
-- Confirmaciones antes de eliminar y notificaciones para cada resultado.
-- Interfaz disponible en español e inglés.
-- API REST con protección por token para las operaciones de escritura sobre tareas.
+- Dedicated workspaces for each user.
+- Status changes through a selector or by dragging a card between columns.
+- Validated forms with voice dictation for titles and descriptions.
+- Confirmation before deletion and notifications for every result.
+- Interface available in English and Spanish.
+- REST API with token protection for task write operations.
 
-<a id="experiencia"></a>
+<a id="experience"></a>
 
-## Diseñado alrededor de acciones cotidianas
+## Designed around everyday actions
 
 <table>
   <tr>
     <td width="62%">
-      <img src="./docs/images/create-task.png" alt="Formulario para crear una tarea con campos de título, descripción, estado y dictado por voz" />
+      <img src="./docs/images/create-task.png" alt="Task creation form with title, description, status, and voice dictation controls" />
     </td>
     <td width="38%">
-      <img src="./docs/images/responsive-view.png" alt="Vista adaptable de Task Manager en una pantalla estrecha" />
+      <img src="./docs/images/responsive-view.png" alt="Responsive Task Manager view on a narrow screen" />
     </td>
   </tr>
   <tr>
-    <td align="center"><strong>Crear sin perder el contexto</strong><br />Formulario enfocado, validación inmediata y entrada por voz.</td>
-    <td align="center"><strong>Trabajar desde cualquier pantalla</strong><br />El tablero reorganiza su contenido según el espacio disponible.</td>
+    <td align="center"><strong>Create without losing context</strong><br />A focused form, immediate validation, and voice input.</td>
+    <td align="center"><strong>Work from any screen</strong><br />The board reorganizes its content around the available space.</td>
   </tr>
 </table>
 
-El flujo principal se mantiene corto: selecciona una persona, consulta sus prioridades, crea o edita una tarea y muévela cuando el trabajo avance. La interfaz responde de inmediato mientras la API conserva el estado en MySQL.
+The main flow stays short: select a person, review their priorities, create or edit a task, and move it as work progresses. The interface responds immediately while the API persists state in MySQL.
 
-<a id="arquitectura"></a>
+<a id="architecture"></a>
 
-## Arquitectura
+## Architecture
 
 ```mermaid
 flowchart LR
-    U[Usuario] --> F[React 19 + TypeScript]
+    U[User] --> F[React 19 + TypeScript]
     F -->|REST / JSON| N[Nginx]
     N --> A[Laravel 12 API]
     A --> D[(MySQL 8)]
 
-    subgraph Contenedores Docker
+    subgraph Docker containers
       F
       N
       A
@@ -89,21 +97,21 @@ flowchart LR
     end
 ```
 
-| Capa | Implementación | Responsabilidad |
+| Layer | Implementation | Responsibility |
 |---|---|---|
-| Experiencia | React 19, TypeScript, Vite, CSS Modules | Interfaz, estados, validaciones y diseño adaptable |
-| Interacción | DnD Kit, Framer Motion, i18next | Arrastrar y soltar, transiciones e internacionalización |
-| Aplicación | Laravel 12, PHP 8.2+ | Reglas de negocio, validación y API REST |
-| Persistencia | MySQL 8 | Usuarios y tareas |
-| Entrega | Docker Compose, Nginx, Dockploy | Entornos reproducibles y despliegue |
+| Experience | React 19, TypeScript, Vite, CSS Modules | Interface, state, validation, and responsive design |
+| Interaction | DnD Kit, Framer Motion, i18next | Drag and drop, transitions, and internationalization |
+| Application | Laravel 12, PHP 8.2+ | Business rules, validation, and REST API |
+| Persistence | MySQL 8 | Users and tasks |
+| Delivery | Docker Compose, Nginx, Dockploy | Reproducible environments and deployment |
 
-<a id="inicio-rapido"></a>
+<a id="quick-start"></a>
 
-## Inicio rápido
+## Quick start
 
-La forma recomendada de ejecutar todo el sistema es con Docker. El script prepara la base de datos, instala las dependencias del backend, ejecuta migraciones, carga datos de demostración e inicia el frontend.
+Docker is the recommended way to run the complete system. The startup script prepares the database, installs backend dependencies, runs migrations, loads demonstration data, and starts the frontend.
 
-### Linux y macOS
+### Linux and macOS
 
 ```bash
 git clone https://github.com/wWordDevw/Kubilabs-Prueba-Laravel.git
@@ -120,77 +128,77 @@ cd Kubilabs-Prueba-Laravel
 .\start.bat dev
 ```
 
-Una vez iniciado:
+Once the environment is ready:
 
-| Servicio | Dirección local |
+| Service | Local address |
 |---|---|
-| Aplicación web | [http://localhost:5173](http://localhost:5173) |
+| Web application | [http://localhost:5173](http://localhost:5173) |
 | API | [http://localhost:8080/api](http://localhost:8080/api) |
 | MySQL | `localhost:3307` |
 
-### Comandos del entorno
+### Environment commands
 
-| Acción | Linux / macOS | Windows |
+| Action | Linux / macOS | Windows |
 |---|---|---|
-| Iniciar desarrollo | `./start.sh dev` | `.\start.bat dev` |
-| Iniciar producción local | `./start.sh prod` | `.\start.bat prod` |
-| Ver registros | `./start.sh logs` | `.\start.bat logs` |
-| Reconstruir | `./start.sh build` | `.\start.bat build` |
-| Detener | `./start.sh stop` | `.\start.bat stop` |
+| Start development | `./start.sh dev` | `.\start.bat dev` |
+| Start local production | `./start.sh prod` | `.\start.bat prod` |
+| View logs | `./start.sh logs` | `.\start.bat logs` |
+| Rebuild | `./start.sh build` | `.\start.bat build` |
+| Stop | `./start.sh stop` | `.\start.bat stop` |
 
 <details>
-<summary><strong>Variables de entorno</strong></summary>
+<summary><strong>Environment variables</strong></summary>
 
-Parte de `.env.example` y reemplaza los valores antes de desplegar. Las credenciales y los tokens de producción nunca deben quedar versionados.
+Start from `.env.example` and replace its values before deployment. Production credentials and tokens must never be committed to the repository.
 
-| Variable | Uso |
+| Variable | Purpose |
 |---|---|
-| `DB_DATABASE` | Nombre de la base de datos |
-| `DB_USERNAME` | Usuario de MySQL |
-| `DB_PASSWORD` | Contraseña del usuario de MySQL |
-| `DB_ROOT_PASSWORD` | Contraseña administrativa de MySQL |
-| `VITE_API_URL` | URL pública de la API consumida por el frontend |
-| `API_TOKEN` | Token que valida el backend |
-| `VITE_API_TOKEN` | El mismo token, incorporado al frontend para las operaciones protegidas |
-| `DOMAIN_NAME` | Dominio utilizado en producción |
+| `DB_DATABASE` | Database name |
+| `DB_USERNAME` | MySQL user |
+| `DB_PASSWORD` | MySQL user password |
+| `DB_ROOT_PASSWORD` | MySQL administrative password |
+| `VITE_API_URL` | Public API URL consumed by the frontend |
+| `API_TOKEN` | Token validated by the backend |
+| `VITE_API_TOKEN` | The same token, embedded in the frontend for protected operations |
+| `DOMAIN_NAME` | Domain used in production |
 
 </details>
 
 <a id="api"></a>
 
-## API REST
+## REST API
 
-Todas las respuestas usan JSON. Las rutas de lectura y creación de usuarios son públicas; la escritura de tareas requiere `Authorization: Bearer <token>`.
+Every response uses JSON. User read and creation routes are public; writing tasks requires `Authorization: Bearer <token>`.
 
-| Método | Ruta | Propósito | Token |
+| Method | Route | Purpose | Token |
 |---|---|---|:---:|
-| `GET` | `/api/users` | Listar usuarios | No |
-| `POST` | `/api/users` | Crear un usuario | No |
-| `GET` | `/api/users/{id}/tasks` | Consultar tareas de un usuario | No |
-| `POST` | `/api/tasks` | Crear una tarea | Sí |
-| `PUT` | `/api/tasks/{id}` | Editar una tarea o cambiar su estado | Sí |
-| `DELETE` | `/api/tasks/{id}` | Eliminar una tarea | Sí |
+| `GET` | `/api/users` | List users | No |
+| `POST` | `/api/users` | Create a user | No |
+| `GET` | `/api/users/{id}/tasks` | Retrieve a user's tasks | No |
+| `POST` | `/api/tasks` | Create a task | Yes |
+| `PUT` | `/api/tasks/{id}` | Edit a task or change its status | Yes |
+| `DELETE` | `/api/tasks/{id}` | Delete a task | Yes |
 
-Ejemplo de una operación protegida:
+Example of a protected operation:
 
 ```bash
 curl -X POST http://localhost:8080/api/tasks \
   -H 'Accept: application/json' \
   -H 'Content-Type: application/json' \
-  -H 'Authorization: Bearer TU_API_TOKEN' \
+  -H 'Authorization: Bearer YOUR_API_TOKEN' \
   -d '{
-    "title": "Preparar demostración",
-    "description": "Validar el recorrido principal del producto",
+    "title": "Prepare product demo",
+    "description": "Validate the product's primary user journey",
     "status": "pending",
     "user_id": 1
   }'
 ```
 
-<a id="calidad"></a>
+<a id="quality"></a>
 
-## Calidad y pruebas
+## Quality and testing
 
-El backend incluye pruebas unitarias y de integración para los modelos, la validación, el CRUD de tareas, la consulta por usuario y la protección mediante token.
+The backend includes unit and integration tests for models, validation, task CRUD operations, user-specific queries, and token protection.
 
 ```bash
 # API
@@ -203,38 +211,38 @@ npm run lint
 npm run build
 ```
 
-### Estructura del repositorio
+### Repository structure
 
 ```text
 .
-├── task-manager-api/          # Laravel, reglas de negocio y pruebas
-├── task-manager-frontend/     # React, TypeScript y experiencia visual
-├── docs/images/               # Capturas reales utilizadas en este README
-├── docker-compose.yml         # Servicios compartidos
-├── docker-compose.dev.yml     # Desarrollo con recarga en caliente
-├── docker-compose.prod.yml    # Producción y límites de recursos
+├── task-manager-api/          # Laravel, business rules, and tests
+├── task-manager-frontend/     # React, TypeScript, and visual experience
+├── docs/images/               # Real product views used in this README
+├── docker-compose.yml         # Shared services
+├── docker-compose.dev.yml     # Development with hot reload
+├── docker-compose.prod.yml    # Production and resource limits
 ├── docker-compose.production.yml
 ├── dockploy.config.yml
 ├── start.sh
 └── start.bat
 ```
 
-## Despliegue
+## Deployment
 
-El repositorio incluye configuraciones para un VPS con Docker Compose y para Dockploy. En producción, define credenciales nuevas, configura `VITE_API_URL` con el dominio público y ejecuta:
+The repository includes configurations for Docker Compose on a VPS and for Dockploy. In production, define new credentials, point `VITE_API_URL` to the public domain, and run:
 
 ```bash
 cp .env.prod.example .env
-# Completa las variables de producción antes de continuar.
+# Complete the production variables before continuing.
 ./start.sh deploy
 ```
 
-La base de datos no expone su puerto en producción y Nginx actúa como entrada para la API. El certificado TLS puede administrarse desde el proxy de la plataforma o con la configuración opcional de Traefik incluida en `docker-compose.prod.yml`.
+The database does not expose its port in production, and Nginx is the API entry point. TLS certificates can be managed by the platform proxy or through the optional Traefik configuration in `docker-compose.prod.yml`.
 
 ---
 
 <div align="center">
-  <p><strong>Construido por <a href="https://wordev.lat/">WordDev</a></strong></p>
-  <p>Productos digitales desde Colombia para cualquier lugar. ❤️</p>
-  <p><a href="https://github.com/wWordDevw">GitHub</a> · <a href="https://wordev.lat/">Sitio web</a></p>
+  <p><strong>Built by <a href="https://wordev.lat/">WordDev</a></strong></p>
+  <p>Digital products from Colombia for anywhere in the world. ❤️</p>
+  <p><a href="https://github.com/wWordDevw">GitHub</a> · <a href="https://wordev.lat/">Website</a></p>
 </div>
