@@ -1,279 +1,240 @@
-# Task Manager - Full Stack Application
+<div align="center">
+  <img src="./task-manager-frontend/public/favicon.svg" width="88" alt="Task Manager" />
 
-Sistema de gestion de Tareas y Usuarios con Laravel (Backend) y React 19 (Frontend).
+  <h1>Task Manager</h1>
 
-## Estructura del Proyecto
+  <p><strong>Organiza personas, prioridades y avances en un tablero visual.</strong></p>
+  <p>Una experiencia full stack para administrar usuarios y acompañar cada tarea desde la idea hasta su finalización.</p>
 
+  <p>
+    <a href="#producto">Producto</a> ·
+    <a href="#experiencia">Experiencia</a> ·
+    <a href="#arquitectura">Arquitectura</a> ·
+    <a href="#inicio-rapido">Inicio rápido</a> ·
+    <a href="#api">API</a> ·
+    <a href="#calidad">Calidad</a>
+  </p>
+
+  <p>
+    <img src="https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=061A23" alt="React 19" />
+    <img src="https://img.shields.io/badge/Laravel-12-FF2D20?style=flat-square&logo=laravel&logoColor=white" alt="Laravel 12" />
+    <img src="https://img.shields.io/badge/TypeScript-5-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
+    <img src="https://img.shields.io/badge/MySQL-8-4479A1?style=flat-square&logo=mysql&logoColor=white" alt="MySQL 8" />
+    <img src="https://img.shields.io/badge/Docker-ready-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker ready" />
+  </p>
+</div>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./docs/images/dashboard-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="./docs/images/dashboard-light.png">
+  <img src="./docs/images/dashboard-light.png" width="100%" alt="Tablero principal de Task Manager con usuarios y tareas organizadas por estado">
+</picture>
+
+<a id="producto"></a>
+
+## Un espacio claro para saber qué sigue
+
+Task Manager reúne la gestión de usuarios y el trabajo diario en una sola vista. Cada persona cuenta con su propio tablero y las tareas se distribuyen entre **Pendiente**, **En progreso** y **Completada**, de modo que el estado del trabajo se entiende sin recorrer menús innecesarios.
+
+| Orden visual | Gestión completa | Experiencia adaptable |
+|---|---|---|
+| Tablero Kanban con conteos, estados y movimiento mediante *drag and drop*. | Creación de usuarios y operaciones para crear, editar, actualizar y eliminar tareas. | Temas claro y oscuro, interfaz bilingüe y diseño preparado para escritorio, tableta y móvil. |
+
+### Lo esencial del producto
+
+- Espacios de trabajo separados por usuario.
+- Cambio de estado desde el selector o arrastrando una tarjeta entre columnas.
+- Formularios con validación y dictado por voz para título y descripción.
+- Confirmaciones antes de eliminar y notificaciones para cada resultado.
+- Interfaz disponible en español e inglés.
+- API REST con protección por token para las operaciones de escritura sobre tareas.
+
+<a id="experiencia"></a>
+
+## Diseñado alrededor de acciones cotidianas
+
+<table>
+  <tr>
+    <td width="62%">
+      <img src="./docs/images/create-task.png" alt="Formulario para crear una tarea con campos de título, descripción, estado y dictado por voz" />
+    </td>
+    <td width="38%">
+      <img src="./docs/images/responsive-view.png" alt="Vista adaptable de Task Manager en una pantalla estrecha" />
+    </td>
+  </tr>
+  <tr>
+    <td align="center"><strong>Crear sin perder el contexto</strong><br />Formulario enfocado, validación inmediata y entrada por voz.</td>
+    <td align="center"><strong>Trabajar desde cualquier pantalla</strong><br />El tablero reorganiza su contenido según el espacio disponible.</td>
+  </tr>
+</table>
+
+El flujo principal se mantiene corto: selecciona una persona, consulta sus prioridades, crea o edita una tarea y muévela cuando el trabajo avance. La interfaz responde de inmediato mientras la API conserva el estado en MySQL.
+
+<a id="arquitectura"></a>
+
+## Arquitectura
+
+```mermaid
+flowchart LR
+    U[Usuario] --> F[React 19 + TypeScript]
+    F -->|REST / JSON| N[Nginx]
+    N --> A[Laravel 12 API]
+    A --> D[(MySQL 8)]
+
+    subgraph Contenedores Docker
+      F
+      N
+      A
+      D
+    end
 ```
-task-manager/
-├── task-manager-api/         # Backend Laravel
-├── task-manager-frontend/    # Frontend React 19 + TypeScript
-├── docker-compose.yml        # Configuracion base
-├── docker-compose.dev.yml    # Override para desarrollo
-├── docker-compose.prod.yml   # Override para produccion
-├── dockploy.config.yml       # Configuracion Dockploy
-├── .env.example              # Variables de entorno ejemplo
-├── .env.dev                  # Variables desarrollo
-├── .env.prod.example         # Variables produccion ejemplo
-├── start.bat                 # Script inicio (Windows)
-├── start.sh                  # Script inicio (Linux/Mac)
-└── README.md
+
+| Capa | Implementación | Responsabilidad |
+|---|---|---|
+| Experiencia | React 19, TypeScript, Vite, CSS Modules | Interfaz, estados, validaciones y diseño adaptable |
+| Interacción | DnD Kit, Framer Motion, i18next | Arrastrar y soltar, transiciones e internacionalización |
+| Aplicación | Laravel 12, PHP 8.2+ | Reglas de negocio, validación y API REST |
+| Persistencia | MySQL 8 | Usuarios y tareas |
+| Entrega | Docker Compose, Nginx, Dockploy | Entornos reproducibles y despliegue |
+
+<a id="inicio-rapido"></a>
+
+## Inicio rápido
+
+La forma recomendada de ejecutar todo el sistema es con Docker. El script prepara la base de datos, instala las dependencias del backend, ejecuta migraciones, carga datos de demostración e inicia el frontend.
+
+### Linux y macOS
+
+```bash
+git clone https://github.com/wWordDevw/Kubilabs-Prueba-Laravel.git
+cd Kubilabs-Prueba-Laravel
+chmod +x start.sh
+./start.sh dev
 ```
-
-## Requisitos
-
-- Docker Desktop (local) o Docker Engine (VPS)
-
----
-
-## Desarrollo Local
 
 ### Windows
 
 ```powershell
-cd "C:\Users\andrw\Downloads\Open To Work\Workana\To do Kubilabs"
-start.bat dev
+git clone https://github.com/wWordDevw/Kubilabs-Prueba-Laravel.git
+cd Kubilabs-Prueba-Laravel
+.\start.bat dev
 ```
 
-### Linux/Mac
+Una vez iniciado:
+
+| Servicio | Dirección local |
+|---|---|
+| Aplicación web | [http://localhost:5173](http://localhost:5173) |
+| API | [http://localhost:8080/api](http://localhost:8080/api) |
+| MySQL | `localhost:3307` |
+
+### Comandos del entorno
+
+| Acción | Linux / macOS | Windows |
+|---|---|---|
+| Iniciar desarrollo | `./start.sh dev` | `.\start.bat dev` |
+| Iniciar producción local | `./start.sh prod` | `.\start.bat prod` |
+| Ver registros | `./start.sh logs` | `.\start.bat logs` |
+| Reconstruir | `./start.sh build` | `.\start.bat build` |
+| Detener | `./start.sh stop` | `.\start.bat stop` |
+
+<details>
+<summary><strong>Variables de entorno</strong></summary>
+
+Parte de `.env.example` y reemplaza los valores antes de desplegar. Las credenciales y los tokens de producción nunca deben quedar versionados.
+
+| Variable | Uso |
+|---|---|
+| `DB_DATABASE` | Nombre de la base de datos |
+| `DB_USERNAME` | Usuario de MySQL |
+| `DB_PASSWORD` | Contraseña del usuario de MySQL |
+| `DB_ROOT_PASSWORD` | Contraseña administrativa de MySQL |
+| `VITE_API_URL` | URL pública de la API consumida por el frontend |
+| `API_TOKEN` | Token que valida el backend |
+| `VITE_API_TOKEN` | El mismo token, incorporado al frontend para las operaciones protegidas |
+| `DOMAIN_NAME` | Dominio utilizado en producción |
+
+</details>
+
+<a id="api"></a>
+
+## API REST
+
+Todas las respuestas usan JSON. Las rutas de lectura y creación de usuarios son públicas; la escritura de tareas requiere `Authorization: Bearer <token>`.
+
+| Método | Ruta | Propósito | Token |
+|---|---|---|:---:|
+| `GET` | `/api/users` | Listar usuarios | No |
+| `POST` | `/api/users` | Crear un usuario | No |
+| `GET` | `/api/users/{id}/tasks` | Consultar tareas de un usuario | No |
+| `POST` | `/api/tasks` | Crear una tarea | Sí |
+| `PUT` | `/api/tasks/{id}` | Editar una tarea o cambiar su estado | Sí |
+| `DELETE` | `/api/tasks/{id}` | Eliminar una tarea | Sí |
+
+Ejemplo de una operación protegida:
 
 ```bash
-cd /ruta/al/proyecto
-chmod +x start.sh
-./start.sh dev
+curl -X POST http://localhost:8080/api/tasks \
+  -H 'Accept: application/json' \
+  -H 'Content-Type: application/json' \
+  -H 'Authorization: Bearer TU_API_TOKEN' \
+  -d '{
+    "title": "Preparar demostración",
+    "description": "Validar el recorrido principal del producto",
+    "status": "pending",
+    "user_id": 1
+  }'
 ```
 
-### URLs de Desarrollo
+<a id="calidad"></a>
 
-| Servicio | URL |
-|----------|-----|
-| **Frontend** | http://localhost:5173 |
-| **Backend API** | http://localhost:8080/api |
-| **MySQL** | localhost:3307 |
+## Calidad y pruebas
 
----
-
-## Produccion (VPS/Dockploy)
-
-### Opcion 1: Usando Dockploy
-
-1. **Conecta tu VPS a Dockploy**
-2. **Configura las variables de entorno en el dashboard:**
-   ```
-   DOMAIN_NAME=taskmanager.tudominio.com
-   DB_DATABASE=task_manager
-   DB_USERNAME=laravel
-   DB_PASSWORD=TU_PASSWORD_SEGURO
-   DB_ROOT_PASSWORD=TU_ROOT_PASSWORD_SEGURO
-   VITE_API_URL=https://taskmanager.tudominio.com/api
-   VITE_API_TOKEN=TU_TOKEN_SEGURO
-   ```
-3. **Apunta al repositorio** y usa los archivos:
-   - `docker-compose.yml`
-   - `docker-compose.prod.yml`
-
-### Opcion 2: Despliegue Manual en VPS
-
-1. **Clona el repositorio en tu VPS:**
-   ```bash
-   git clone https://tu-repo.git /opt/task-manager
-   cd /opt/task-manager
-   ```
-
-2. **Configura las variables de entorno:**
-   ```bash
-   cp .env.prod.example .env
-   nano .env  # Edita con tus valores
-   ```
-
-3. **Ejecuta el despliegue:**
-   ```bash
-   chmod +x start.sh
-   ./start.sh deploy
-   ```
-
-### URLs de Produccion
-
-| Servicio | URL |
-|----------|-----|
-| **Frontend** | http://TU_IP:3000 o https://tudominio.com |
-| **Backend API** | http://TU_IP:80/api o https://tudominio.com/api |
-
----
-
-## Comandos Disponibles
-
-| Comando | Windows | Linux/Mac | Descripcion |
-|---------|---------|-----------|-------------|
-| Desarrollo | `start.bat dev` | `./start.sh dev` | Inicia con hot reload |
-| Produccion local | `start.bat prod` | `./start.sh prod` | Inicia en modo prod |
-| Detener | `start.bat stop` | `./start.sh stop` | Detiene servicios |
-| Reconstruir dev | `start.bat build` | `./start.sh build` | Rebuild dev |
-| Reconstruir prod | `start.bat build prod` | `./start.sh build prod` | Rebuild prod |
-| Ver logs dev | `start.bat logs` | `./start.sh logs` | Logs desarrollo |
-| Ver logs prod | `start.bat logs prod` | `./start.sh logs prod` | Logs produccion |
-| Deploy VPS | `start.bat deploy` | `./start.sh deploy` | Despliega en servidor |
-
----
-
-## Configuracion de Entornos
-
-### Desarrollo (.env.dev)
-
-```env
-DB_DATABASE=task_manager
-DB_USERNAME=laravel
-DB_PASSWORD=secret
-DB_ROOT_PASSWORD=secret
-VITE_API_URL=http://localhost:8080/api
-VITE_API_TOKEN=dev-token-12345
-```
-
-### Produccion (.env)
-
-```env
-DOMAIN_NAME=taskmanager.tudominio.com
-DB_DATABASE=task_manager
-DB_USERNAME=laravel
-DB_PASSWORD=CONTRASEÑA_FUERTE_AQUI
-DB_ROOT_PASSWORD=CONTRASEÑA_ROOT_FUERTE_AQUI
-VITE_API_URL=https://taskmanager.tudominio.com/api
-VITE_API_TOKEN=TOKEN_SEGURO_AQUI
-```
-
----
-
-## Diferencias Dev vs Prod
-
-| Caracteristica | Desarrollo | Produccion |
-|----------------|------------|------------|
-| **MySQL expuesto** | Si (3307) | No |
-| **Hot reload** | Si | No |
-| **Volumenes codigo** | Si | No |
-| **Debug mode** | Si | No |
-| **Cache Laravel** | No | Si |
-| **Optimizaciones** | No | Si |
-
----
-
-## Endpoints de la API
-
-| Metodo | Endpoint | Descripcion | Auth |
-|--------|----------|-------------|------|
-| GET | `/api/users` | Listar usuarios | No |
-| GET | `/api/users/{id}/tasks` | Tareas de un usuario | No |
-| POST | `/api/tasks` | Crear tarea | Si |
-| PUT | `/api/tasks/{id}` | Actualizar tarea | Si |
-| DELETE | `/api/tasks/{id}` | Eliminar tarea | Si |
-
-### Autenticacion
-
-Las rutas POST, PUT y DELETE requieren el header:
-```
-Authorization: Bearer TU_API_TOKEN
-```
-
----
-
-## Configuracion SSL (Produccion)
-
-### Opcion A: Reverse Proxy externo (Nginx/Traefik)
-
-Si usas Dockploy o tienes un reverse proxy:
-- Configura SSL en el proxy
-- Apunta al puerto 80 del contenedor nginx
-- Apunta al puerto 3000 del contenedor frontend
-
-### Opcion B: Traefik integrado
-
-Descomenta la seccion de Traefik en `docker-compose.prod.yml` y configura:
-```env
-ACME_EMAIL=tu@email.com
-```
-
----
-
-## Comandos Utiles
+El backend incluye pruebas unitarias y de integración para los modelos, la validación, el CRUD de tareas, la consulta por usuario y la protección mediante token.
 
 ```bash
-# Ver logs en tiempo real
-docker compose -f docker-compose.yml -f docker-compose.dev.yml logs -f
-
-# Ejecutar comandos artisan
-docker compose exec api php artisan migrate:fresh --seed
-docker compose exec api php artisan tinker
-
-# Reiniciar un servicio especifico
-docker compose restart api
-
-# Eliminar todo y empezar de cero
-docker compose down -v
-./start.sh dev
-```
-
----
-
-## Solucion de Problemas
-
-### Puerto en uso
-Si ves "port is already allocated":
-- Cambia el puerto en `docker-compose.dev.yml` o `docker-compose.prod.yml`
-- O detén el servicio que usa ese puerto
-
-### Error de composer/vendor
-```bash
-docker compose exec api composer install
-```
-
-### Reiniciar base de datos
-```bash
-docker compose down -v
-./start.sh dev
-```
-
-### Problemas de permisos en VPS
-```bash
-sudo chown -R $USER:$USER /opt/task-manager
-chmod +x start.sh
-```
-
----
-
-## Ejecutar Pruebas (PHPUnit)
-
-```bash
-# Ejecutar todas las pruebas
+# API
 docker exec task-manager-api php artisan test
 
-# O usando PHPUnit directamente
-docker exec task-manager-api ./vendor/bin/phpunit
+# Frontend
+cd task-manager-frontend
+npm ci
+npm run lint
+npm run build
 ```
 
-### Pruebas Implementadas
+### Estructura del repositorio
 
-| Test | Descripcion |
-|------|-------------|
-| `test_user_can_create_task_successfully` | Usuario puede crear tarea correctamente |
-| `test_cannot_create_task_with_invalid_data` | No se puede crear tarea con datos invalidos |
-| `test_task_can_be_deleted_successfully` | Tarea puede ser eliminada correctamente |
-| `test_requests_without_token_are_rejected` | Solicitudes sin token son rechazadas |
-| `test_requests_with_invalid_token_are_rejected` | Solicitudes con token invalido son rechazadas |
-| `test_task_can_be_updated_successfully` | Tarea puede ser actualizada correctamente |
+```text
+.
+├── task-manager-api/          # Laravel, reglas de negocio y pruebas
+├── task-manager-frontend/     # React, TypeScript y experiencia visual
+├── docs/images/               # Capturas reales utilizadas en este README
+├── docker-compose.yml         # Servicios compartidos
+├── docker-compose.dev.yml     # Desarrollo con recarga en caliente
+├── docker-compose.prod.yml    # Producción y límites de recursos
+├── docker-compose.production.yml
+├── dockploy.config.yml
+├── start.sh
+└── start.bat
+```
+
+## Despliegue
+
+El repositorio incluye configuraciones para un VPS con Docker Compose y para Dockploy. En producción, define credenciales nuevas, configura `VITE_API_URL` con el dominio público y ejecuta:
+
+```bash
+cp .env.prod.example .env
+# Completa las variables de producción antes de continuar.
+./start.sh deploy
+```
+
+La base de datos no expone su puerto en producción y Nginx actúa como entrada para la API. El certificado TLS puede administrarse desde el proxy de la plataforma o con la configuración opcional de Traefik incluida en `docker-compose.prod.yml`.
 
 ---
 
-## Tecnologias
-
-### Backend
-- PHP 8.3
-- Laravel
-- MySQL 8.0
-- Nginx
-
-### Frontend
-- React 19
-- TypeScript (Strict Mode)
-- Vite
-- CSS Modules
-- Framer Motion
-- i18next
+<div align="center">
+  <p><strong>Construido por <a href="https://wordev.lat/">WordDev</a></strong></p>
+  <p>Productos digitales desde Colombia para cualquier lugar. ❤️</p>
+  <p><a href="https://github.com/wWordDevw">GitHub</a> · <a href="https://wordev.lat/">Sitio web</a></p>
+</div>
